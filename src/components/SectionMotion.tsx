@@ -12,15 +12,22 @@ type SectionMotionProps = {
   className?: string;
   delay?: number;
   id?: string;
+  viewportAmount?: number;
 };
 
-export default function SectionMotion({ children, className = "", delay = 0, id }: SectionMotionProps) {
+export default function SectionMotion({
+  children,
+  className = "",
+  delay = 0,
+  id,
+  viewportAmount = 0.3,
+}: SectionMotionProps) {
   return (
     <motion.section
       id={id}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: viewportAmount }}
       variants={variants}
       transition={{ delay }}
       className={className}
